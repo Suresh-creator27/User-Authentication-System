@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}
+    Update
+{% endblock title %}
+{% block body %}Update
+    <div class="container">
+    <h2>Update Your To-Do</h2>
+    <form action="/update/{{todo.id}}" method="POST">
+        <div class="mb-3">
+            <label for="todoTitle" class="form-label">Todo Title</label>
+            <input type="text" class="form-control" name="title" value="{{todo.title}}" id="todoTitle" aria-describedby="emailHelp">
+        </div>
+        <button type="submit" id="btn">Update</button>
+    </form>
+</div>
+
+{% endblock body %}
