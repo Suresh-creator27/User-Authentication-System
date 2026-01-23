@@ -1,4 +1,4 @@
-```markdown
+
 # 📝 Flask Todo App with User Authentication
 
 A simple **Flask-based Todo application** that supports **user registration, login, and user-specific todo management**.  
@@ -31,7 +31,6 @@ Each user can securely manage their own tasks using session-based authentication
 
 ## 📂 Project Structure
 
-```
 To-Do App/
 │── app.py
 │── requirements.txt
@@ -42,7 +41,7 @@ To-Do App/
 │   ├── register.html
 │   └── update.html
 │── static/
-```
+
 
 ---
 
