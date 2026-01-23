@@ -30,18 +30,18 @@ Each user can securely manage their own tasks using session-based authentication
 ---
 
 ## 📂 Project Structure
-
+```
 To-Do App/
 │── app.py
 │── requirements.txt
 │── .gitignore
 │── templates/
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   └── update.html
+│ ├── index.html
+│ ├── login.html
+│ ├── register.html
+│ └── update.html
 │── static/
-
+```
 
 ---
 
@@ -127,4 +127,4 @@ Built to practice Flask authentication, sessions, and CRUD operations.
 
 ## ⭐ If you like this project
 Give it a ⭐ on GitHub and feel free to fork!
-```
+
