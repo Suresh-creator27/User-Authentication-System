@@ -1,20 +1,21 @@
 
-# 📝 Flask Todo App with User Authentication
+# 🔐 User Authentication System (Flask)
 
-A simple **Flask-based Todo application** that supports **user registration, login, and user-specific todo management**.  
-Each user can securely manage their own tasks using session-based authentication.
+A **Flask-based User Authentication System** implementing secure **user registration, login, logout, and session management**.  
+This project focuses on authentication fundamentals such as password hashing, session handling, and access control.  
+A minimal Todo module is included **only to demonstrate authenticated user access**.
 
 ---
 
 ## 🚀 Features
 
-- User Registration & Login
-- Password hashing using **bcrypt**
-- Session-based authentication
-- Create, update, and delete todos
-- User-specific todo lists
+- User Registration
+- User Login & Logout
+- Session-based Authentication
+- Secure Password Hashing using bcrypt
+- Protected Routes (authorized access only)
 - SQLite database with SQLAlchemy ORM
-- Clean Flask routing structure
+- Authentication-first architecture
 
 ---
 
@@ -25,24 +26,23 @@ Each user can securely manage their own tasks using session-based authentication
 - **ORM:** SQLAlchemy
 - **Authentication:** Flask Sessions
 - **Security:** bcrypt password hashing
-- **Frontend:** HTML, CSS (Jinja templates)
+- **Frontend:** HTML, CSS (Jinja Templates)
 
 ---
 
 ## 📂 Project Structure
 ```
-To-Do App/
-│── app.py
-│── requirements.txt
-│── .gitignore
-│── templates/
-│ ├── index.html
-│ ├── login.html
-│ ├── register.html
-│ └── update.html
-│── static/
+User-Authentication-System/
+│── app.py  
+│── requirements.txt  
+│── .gitignore  
+│── templates/  
+│   ├── login.html  
+│   ├── register.html  
+│   ├── index.html  
+│   └── update.html  
+│── static/  
 ```
-
 ---
 
 ## ⚙️ Installation & Setup
@@ -78,53 +78,63 @@ http://127.0.0.1:2711
 
 ## 🔐 Authentication Flow
 
-- New users can register via `/register`
-- Existing users log in via `/login`
-- User sessions are maintained using Flask sessions
-- Unauthorized users are redirected to login
-- Todos are linked to users using `user_id`
+1. User registers with email and password  
+2. Password is securely hashed using bcrypt  
+3. User logs in with valid credentials  
+4. Session is created and stored server-side  
+5. Protected routes are accessible only to authenticated users  
+6. Logout clears session data  
 
 ---
 
-## 🧪 Default Routes
+## 🧪 Key Routes
 
-| Route | Description |
-|------|-------------|
-| `/` | Redirects based on login status |
+| Route | Purpose |
+|------|--------|
 | `/register` | User registration |
 | `/login` | User login |
-| `/logout` | User logout |
-| `/home` | User dashboard (todos) |
-| `/update/<id>` | Update todo |
-| `/delete/<id>` | Delete todo |
+| `/logout` | End user session |
+| `/home` | Protected route (authentication required) |
+| `/` | Redirects based on authentication status |
 
 ---
 
-## 🔒 Security Notes
+## 🔒 Security Highlights
 
-- Passwords are hashed using bcrypt
+- Passwords are **never stored in plain text**
+- bcrypt hashing ensures strong password security
 - Session-based authentication prevents unauthorized access
-- SQLite database excluded from GitHub using `.gitignore`
+- Database and environment files excluded via `.gitignore`
 
 ---
 
-## 📌 Future Enhancements
+## 🧩 About the Demo Module
+
+The Todo functionality exists **only as a demonstration layer** to validate:
+- Successful authentication
+- User-specific access
+- Session persistence
+
+The **primary focus** of this repository is **user authentication**, not task management.
+
+---
+
+## 📌 Future Improvements
 
 - Flask-Login integration
-- Password reset functionality
-- Better UI/UX
-- Deployment on Render / Railway
-- Pagination & search for todos
+- Role-based access control (RBAC)
+- Password reset & email verification
+- JWT-based authentication
+- OAuth (Google / GitHub login)
 
 ---
 
 ## 👨‍💻 Author
 
 **Suresh Thevar**  
-Built to practice Flask authentication, sessions, and CRUD operations.
+Focused on backend development, authentication systems, and Flask-based web applications.
 
 ---
 
-## ⭐ If you like this project
-Give it a ⭐ on GitHub and feel free to fork!
-
+## ⭐ If you find this useful
+Give the repository a ⭐ and feel free to fork!
